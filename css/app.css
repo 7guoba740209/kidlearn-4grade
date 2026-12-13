@@ -504,6 +504,7 @@ button{font-family:var(--font);cursor:pointer;border:none;background:none;color:
 .spell-sidebtn:active{transform:scale(.96)}
 .spell-sidebtn.spell-skip{background:linear-gradient(135deg,#6AA8FF,var(--blue-d));color:#fff;border:none}
 .spell-sidebtn.spell-clear{background:linear-gradient(135deg,#FFD96B,#F5A623);color:#6A4A05;border:none}
+.spell-sidebtn.spell-del{background:linear-gradient(135deg,#FFB3B3,#FF7B7B);color:#7A1010;border:none}
 .spell-board{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
 @media(max-width:360px){
   .spell-body{flex-direction:column;align-items:stretch;gap:8px}
