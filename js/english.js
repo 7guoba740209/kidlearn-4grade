@@ -359,6 +359,7 @@ window.English = (function () {
           <div class="spell-side">
             <button class="spell-sidebtn" id="sHint"><span class="ico">💡</span><span>提示</span></button>
             <button class="spell-sidebtn spell-skip" id="sSkip"><span class="ico">⏭️</span><span>听不清，跳过这个</span></button>
+            <button class="spell-sidebtn spell-del" id="sDel"><span class="ico">⌫</span><span>删一个</span></button>
             <button class="spell-sidebtn spell-clear" id="sClear"><span class="ico">↩️</span><span>清空</span></button>
           </div>
           <div class="spell-board">
@@ -388,6 +389,7 @@ window.English = (function () {
       tapLetter({ idx: target });
       UI.toast('送你一个字母，这一次少得 3 颗星哦');
     };
+    document.getElementById('sDel').onclick = () => undoLetter();
     document.getElementById('sClear').onclick = () => {
       G.built = []; G.used = [];
       UI.$$('#tiles .tile').forEach(t => t.classList.remove('used'));
@@ -425,6 +427,19 @@ window.English = (function () {
     SFX.tap();
     paint();
     if (G.built.length === G.cur.en.length) judge();
+  }
+
+  // 删除最后一个字母：G.used 与 G.built 同步 push，故末位一一对应；把对应字母块恢复为可点
+  function undoLetter() {
+    if (!G || !G.built.length) return;
+    const idx = G.used.pop();
+    G.built.pop();
+    if (idx !== undefined) {
+      const tile = UI.$$('#tiles .tile')[idx];
+      if (tile) tile.classList.remove('used');
+    }
+    SFX.tap();
+    paint();
   }
 
   function paint() {
